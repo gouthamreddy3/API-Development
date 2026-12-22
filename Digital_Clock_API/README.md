@@ -1,13 +1,14 @@
 ﻿# Digital Clock API
 
 ## Overview
-A simple REST API that provides the current date and time in Indian Standard Time (IST).
+A REST API that provides the current date and time with timezone selection and different time formats.
 
 ## Features
-- Get current date
-- Get current time
-- IST timezone support
-- REST API endpoints
+- Get current date and time
+- Get date and time for a selected timezone
+- Support for 12-hour format
+- Support for 24-hour format
+- Invalid timezone error handling
 
 ## Technologies
 - Python
@@ -27,7 +28,11 @@ uvicorn app.main:app --reload --port 8001
 
 ## API URLs
 - Welcome: http://127.0.0.1:8001/
-- Clock: http://127.0.0.1:8001/api/clock
+- Current date and time: http://127.0.0.1:8001/api/clock
+- Current clock: http://127.0.0.1:8001/api/clock/current
+- Timezone: http://127.0.0.1:8001/api/clock/timezone?timezone=Asia/Kolkata
+- 12-hour format: http://127.0.0.1:8001/api/clock/format/12h
+- 24-hour format: http://127.0.0.1:8001/api/clock/format/24h
 - Swagger Docs: http://127.0.0.1:8001/docs
 
 ## Testing
@@ -37,7 +42,7 @@ $env:PYTHONPATH = "."
 pytest -v
 ```
 
-Result: 4 tests passed.
+Result: 9 tests passed.
 
 ## Documentation
 See API-Documentation.md for complete API details.

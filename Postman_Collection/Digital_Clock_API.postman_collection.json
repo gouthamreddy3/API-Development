@@ -20,6 +20,41 @@
       }
     },
     {
+      "name": "Get Current Clock",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8001/api/clock/current"
+      }
+    },
+    {
+      "name": "Get Time by Timezone",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8001/api/clock/timezone?timezone=Asia/Kolkata"
+      }
+    },
+    {
+      "name": "Get 12-Hour Format",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8001/api/clock/format/12h"
+      }
+    },
+    {
+      "name": "Get 24-Hour Format",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8001/api/clock/format/24h"
+      }
+    },
+    {
+      "name": "Invalid Timezone",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8001/api/clock/timezone?timezone=Invalid/Timezone"
+      }
+    },
+    {
       "name": "Invalid Endpoint",
       "request": {
         "method": "GET",

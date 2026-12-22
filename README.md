@@ -1,6 +1,5 @@
 ﻿# API Development
 
-## Overview
 This repository contains API development projects built using Python and FastAPI.
 
 ## Projects
@@ -9,7 +8,7 @@ This repository contains API development projects built using Python and FastAPI
 A REST API that performs addition, subtraction, multiplication, division, percentage, square root, power, and modulus operations.
 
 ### 2. Digital Clock API
-A REST API that provides the current date and time in Indian Standard Time (IST).
+A REST API that provides the current date and time, timezone selection, and 12-hour and 24-hour time formats.
 
 ## Technologies Used
 - Python
@@ -29,11 +28,11 @@ API-Development/
 ```
 
 ## Documentation
-Refer to the Documentation folders inside each project for API details.
+Refer to the API-Documentation.md files inside each project for API details.
 
 ## Testing
 - Calculator API: 20 automated tests passed and 12 Postman requests tested.
-- Digital Clock API: 4 automated tests passed and 3 Postman requests tested.
+- Digital Clock API: 9 automated tests passed and 8 Postman requests tested.
 
 ## Conclusion
 Both API projects have been developed, tested, and documented successfully.
