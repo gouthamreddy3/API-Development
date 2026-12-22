@@ -23,3 +23,31 @@ API architecture describes how different components communicate through an API.
 - Uvicorn: ASGI server.
 - Pytest: Automated testing framework.
 - Postman: API testing tool.
+
+##  Architecture Diagram
+
+The following diagram shows how the client communicates with the FastAPI applications.
+
+```mermaid
+flowchart TD
+    A[Client - Postman / Browser] --> B[HTTP Request]
+    B --> C[FastAPI Application]
+    C --> D[API Endpoint]
+    D --> E[Request Validation]
+    E --> F{API Type}
+    F -->|Calculator API| G[Calculator Operations]
+    F -->|Digital Clock API| H[Date, Time and Timezone Logic]
+    G --> I[JSON Response]
+    H --> I
+    I --> J[HTTP Status Code and Response]
+    J --> A
+```
+
+## Architecture Components
+
+1. Client: Sends API requests using Postman or a browser.
+2. FastAPI Application: Receives and manages HTTP requests.
+3. API Endpoint: Identifies the requested operation.
+4. Request Validation: Checks the incoming request data.
+5. Application Logic: Performs calculator operations or retrieves date and time.
+6. JSON Response: Returns the result with an HTTP status code.
