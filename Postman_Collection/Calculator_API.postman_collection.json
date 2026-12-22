@@ -1,0 +1,135 @@
+﻿{
+  "info": {
+    "name": "Calculator API Testing",
+    "description": "Postman collection for testing all Calculator API endpoints and error scenarios.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Addition",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\"num1\":10,\"num2\":5}"},
+        "url": "{{baseUrl}}/api/calculator/add"
+      },
+      "event": [{"listen": "test", "script": {"exec": ["pm.test('Status is 200', function () { pm.response.to.have.status(200); });", "pm.test('Result is 15', function () { pm.expect(pm.response.json().result).to.eql(15); });"]}}]
+    },
+    {
+      "name": "Subtraction",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\"num1\":10,\"num2\":5}"},
+        "url": "{{baseUrl}}/api/calculator/subtract"
+      },
+      "event": [{"listen": "test", "script": {"exec": ["pm.test('Status is 200', function () { pm.response.to.have.status(200); });", "pm.test('Result is 5', function () { pm.expect(pm.response.json().result).to.eql(5); });"]}}]
+    },
+    {
+      "name": "Multiplication",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\"num1\":10,\"num2\":5}"},
+        "url": "{{baseUrl}}/api/calculator/multiply"
+      },
+      "event": [{"listen": "test", "script": {"exec": ["pm.test('Status is 200', function () { pm.response.to.have.status(200); });", "pm.test('Result is 50', function () { pm.expect(pm.response.json().result).to.eql(50); });"]}}]
+    },
+    {
+      "name": "Division",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\"num1\":10,\"num2\":5}"},
+        "url": "{{baseUrl}}/api/calculator/divide"
+      },
+      "event": [{"listen": "test", "script": {"exec": ["pm.test('Status is 200', function () { pm.response.to.have.status(200); });", "pm.test('Result is 2', function () { pm.expect(pm.response.json().result).to.eql(2); });"]}}]
+    },
+    {
+      "name": "Percentage",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\"num1\":20,\"num2\":50}"},
+        "url": "{{baseUrl}}/api/calculator/percentage"
+      },
+      "event": [{"listen": "test", "script": {"exec": ["pm.test('Status is 200', function () { pm.response.to.have.status(200); });", "pm.test('Result is 10', function () { pm.expect(pm.response.json().result).to.eql(10); });"]}}]
+    },
+    {
+      "name": "Square Root",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\"num1\":25}"},
+        "url": "{{baseUrl}}/api/calculator/sqrt"
+      },
+      "event": [{"listen": "test", "script": {"exec": ["pm.test('Status is 200', function () { pm.response.to.have.status(200); });", "pm.test('Result is 5', function () { pm.expect(pm.response.json().result).to.eql(5); });"]}}]
+    },
+    {
+      "name": "Power",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\"num1\":2,\"num2\":3}"},
+        "url": "{{baseUrl}}/api/calculator/power"
+      },
+      "event": [{"listen": "test", "script": {"exec": ["pm.test('Status is 200', function () { pm.response.to.have.status(200); });", "pm.test('Result is 8', function () { pm.expect(pm.response.json().result).to.eql(8); });"]}}]
+    },
+    {
+      "name": "Modulus",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\"num1\":10,\"num2\":3}"},
+        "url": "{{baseUrl}}/api/calculator/modulus"
+      },
+      "event": [{"listen": "test", "script": {"exec": ["pm.test('Status is 200', function () { pm.response.to.have.status(200); });", "pm.test('Result is 1', function () { pm.expect(pm.response.json().result).to.eql(1); });"]}}]
+    },
+    {
+      "name": "Division by Zero",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\"num1\":10,\"num2\":0}"},
+        "url": "{{baseUrl}}/api/calculator/divide"
+      },
+      "event": [{"listen": "test", "script": {"exec": ["pm.test('Status is 400', function () { pm.response.to.have.status(400); });", "pm.test('Error code is DIVISION_BY_ZERO', function () { pm.expect(pm.response.json().error.code).to.eql('DIVISION_BY_ZERO'); });"]}}]
+    },
+    {
+      "name": "Modulus by Zero",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\"num1\":10,\"num2\":0}"},
+        "url": "{{baseUrl}}/api/calculator/modulus"
+      },
+      "event": [{"listen": "test", "script": {"exec": ["pm.test('Status is 400', function () { pm.response.to.have.status(400); });", "pm.test('Error code is MODULUS_BY_ZERO', function () { pm.expect(pm.response.json().error.code).to.eql('MODULUS_BY_ZERO'); });"]}}]
+    },
+    {
+      "name": "Negative Square Root",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\"num1\":-25}"},
+        "url": "{{baseUrl}}/api/calculator/sqrt"
+      },
+      "event": [{"listen": "test", "script": {"exec": ["pm.test('Status is 400', function () { pm.response.to.have.status(400); });", "pm.test('Error code is INVALID_SQUARE_ROOT', function () { pm.expect(pm.response.json().error.code).to.eql('INVALID_SQUARE_ROOT'); });"]}}]
+    },
+    {
+      "name": "Invalid Input - Missing Parameter",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\"num1\":10}"},
+        "url": "{{baseUrl}}/api/calculator/add"
+      },
+      "event": [{"listen": "test", "script": {"exec": ["pm.test('Status is 400', function () { pm.response.to.have.status(400); });", "pm.test('Error code is INVALID_INPUT', function () { pm.expect(pm.response.json().error.code).to.eql('INVALID_INPUT'); });"]}}]
+    }
+  ]
+}
