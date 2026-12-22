@@ -1,4 +1,4 @@
-# API Development
+﻿# API Development
 
 ## Overview
 This repository contains API development projects built using Python and FastAPI.
@@ -6,14 +6,15 @@ This repository contains API development projects built using Python and FastAPI
 ## Projects
 
 ### 1. Calculator API
-A REST API that performs mathematical operations such as addition, subtraction, multiplication, division, percentage, square root, power, and modulus.
+A REST API that performs addition, subtraction, multiplication, division, percentage, square root, power, and modulus operations.
 
 ### 2. Digital Clock API
-A separate API project that will be added to this repository.
+A REST API that provides the current date and time in Indian Standard Time (IST).
 
 ## Technologies Used
 - Python
 - FastAPI
+- Uvicorn
 - Pytest
 - Postman
 
@@ -28,7 +29,11 @@ API-Development/
 ```
 
 ## Documentation
-Refer to the Documentation folder for API fundamentals, architecture, and workflow.
+Refer to the Documentation folders inside each project for API details.
 
 ## Testing
-The Calculator API includes automated tests using Pytest and API testing using Postman.
+- Calculator API: 20 automated tests passed and 12 Postman requests tested.
+- Digital Clock API: 4 automated tests passed and 3 Postman requests tested.
+
+## Conclusion
+Both API projects have been developed, tested, and documented successfully.
